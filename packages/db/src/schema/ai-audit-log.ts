@@ -1,4 +1,4 @@
-import { pgTable, serial, uuid, varchar, integer, numeric, text, boolean, timestamptz } from 'drizzle-orm/pg-core';
+import { pgTable, serial, uuid, varchar, integer, numeric, text, boolean, timestamp } from 'drizzle-orm/pg-core';
 import { journeys } from './journeys';
 
 export const aiAuditLog = pgTable('ai_audit_log', {
@@ -12,5 +12,5 @@ export const aiAuditLog = pgTable('ai_audit_log', {
   costUsd: numeric('cost_usd', { precision: 10, scale: 6 }),
   contentServed: text('content_served'),
   guardrailPassed: boolean('guardrail_passed'),
-  createdAt: timestamptz('created_at').defaultNow().notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
 });

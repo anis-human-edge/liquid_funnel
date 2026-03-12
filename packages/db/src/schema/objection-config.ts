@@ -1,4 +1,4 @@
-import { pgTable, uuid, jsonb, timestamptz } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, jsonb, timestamp } from 'drizzle-orm/pg-core';
 import { journeys } from './journeys';
 
 export const objectionConfigs = pgTable('objection_configs', {
@@ -7,6 +7,6 @@ export const objectionConfigs = pgTable('objection_configs', {
   triggers: jsonb('triggers').default([]).notNull(),
   interceptTypes: jsonb('intercept_types').default({}).notNull(),
   responseTemplates: jsonb('response_templates').default({}).notNull(),
-  createdAt: timestamptz('created_at').defaultNow().notNull(),
-  updatedAt: timestamptz('updated_at').defaultNow().notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });

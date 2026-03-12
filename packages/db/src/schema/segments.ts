@@ -1,4 +1,4 @@
-import { pgTable, uuid, varchar, jsonb, integer, boolean, timestamptz } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, varchar, jsonb, integer, boolean, timestamp } from 'drizzle-orm/pg-core';
 import { journeys } from './journeys';
 
 export const segments = pgTable('segments', {
@@ -8,5 +8,5 @@ export const segments = pgTable('segments', {
   utmRules: jsonb('utm_rules').notNull(),
   priority: integer('priority').default(0).notNull(),
   isDefault: boolean('is_default').default(false).notNull(),
-  createdAt: timestamptz('created_at').defaultNow().notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
 });

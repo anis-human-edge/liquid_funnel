@@ -1,4 +1,4 @@
-import { pgTable, uuid, varchar, jsonb, timestamptz } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, varchar, jsonb, timestamp } from 'drizzle-orm/pg-core';
 import { journeys } from './journeys';
 
 export const leadMagnetConfigs = pgTable('lead_magnet_configs', {
@@ -8,6 +8,6 @@ export const leadMagnetConfigs = pgTable('lead_magnet_configs', {
   promptTemplate: varchar('prompt_template', { length: 5000 }).notNull(),
   qualifyingQuestions: jsonb('qualifying_questions').default([]).notNull(),
   outputFormat: varchar('output_format', { length: 20 }).default('both').notNull(),
-  createdAt: timestamptz('created_at').defaultNow().notNull(),
-  updatedAt: timestamptz('updated_at').defaultNow().notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });

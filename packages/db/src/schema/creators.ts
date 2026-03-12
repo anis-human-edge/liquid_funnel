@@ -1,4 +1,4 @@
-import { pgTable, uuid, varchar, timestamptz } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, varchar, timestamp } from 'drizzle-orm/pg-core';
 
 export const creators = pgTable('creators', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -8,6 +8,6 @@ export const creators = pgTable('creators', {
   subscriptionTier: varchar('subscription_tier', { length: 50 }).default('trial'),
   stripeCustomerId: varchar('stripe_customer_id', { length: 255 }),
   clerkUserId: varchar('clerk_user_id', { length: 255 }).unique(),
-  createdAt: timestamptz('created_at').defaultNow().notNull(),
-  updatedAt: timestamptz('updated_at').defaultNow().notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });

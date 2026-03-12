@@ -1,4 +1,4 @@
-import { pgTable, uuid, varchar, real, jsonb, boolean, timestamptz } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, varchar, real, jsonb, boolean, timestamp } from 'drizzle-orm/pg-core';
 import { journeys } from './journeys';
 import { segments } from './segments';
 
@@ -18,5 +18,5 @@ export const leads = pgTable('leads', {
   conversationTranscript: jsonb('conversation_transcript'),
   leadMagnetOutput: jsonb('lead_magnet_output'),
   exported: boolean('exported').default(false).notNull(),
-  createdAt: timestamptz('created_at').defaultNow().notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
 });

@@ -1,4 +1,4 @@
-import { pgTable, uuid, varchar, jsonb, integer, boolean, timestamptz } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, varchar, jsonb, integer, boolean, timestamp } from 'drizzle-orm/pg-core';
 import { journeys } from './journeys';
 import { segments } from './segments';
 
@@ -10,6 +10,6 @@ export const slotContents = pgTable('slot_contents', {
   content: jsonb('content').notNull(),
   version: integer('version').default(1).notNull(),
   approved: boolean('approved').default(true).notNull(),
-  createdAt: timestamptz('created_at').defaultNow().notNull(),
-  updatedAt: timestamptz('updated_at').defaultNow().notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
