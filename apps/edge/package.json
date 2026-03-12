@@ -1,0 +1,19 @@
+{
+  "name": "@liquid/edge",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@liquid/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "wrangler": "^3.100.0",
+    "typescript": "^5.7.0",
+    "@cloudflare/workers-types": "^4.20250109.0"
+  }
+}

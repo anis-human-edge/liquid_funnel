@@ -1,0 +1,19 @@
+name = "liquid-edge"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[vars]
+ENVIRONMENT = "production"
+
+[[kv_namespaces]]
+binding = "VARIANTS"
+id = "placeholder-kv-id"
+preview_id = "placeholder-preview-kv-id"
+
+[[kv_namespaces]]
+binding = "SLUGS"
+id = "placeholder-slugs-kv-id"
+preview_id = "placeholder-slugs-preview-kv-id"
+
+[placement]
+mode = "smart"
